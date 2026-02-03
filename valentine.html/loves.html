@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Saksham ❤️ Shrishti</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Poppins',sans-serif;
+  background:#000;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* SECTIONS */
+section{
+  min-height:100vh;
+  padding:70px 8%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  position:relative;
+}
+
+/* VIDEO */
+.video-section{position:relative;overflow:hidden;}
+.video-bg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-2;
+}
+.video-overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,.55);
+  z-index:-1;
+}
+
+/* MUSIC */
+.music-btn{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#ff4b7d;
+  border:none;
+  padding:14px;
+  border-radius:50%;
+  font-size:18px;
+  cursor:pointer;
+  z-index:999;
+}
+
+/* STORY */
+.story-box{max-width:900px;z-index:2;}
+.chapter-title{
+  font-family:'Playfair Display',serif;
+  font-size:2.8rem;
+  margin-bottom:25px;
+}
+#story-text{
+  font-size:1.1rem;
+  line-height:1.9;
+  white-space:pre-line;
+}
+
+/* PHOTO */
+.chapter-photo{
+  position:absolute;
+  right:5%;
+  top:22%;
+  width:240px;
+  transition:all 1s ease;
+  z-index:1;
+}
+.chapter-photo img{
+  width:100%;
+  border-radius:18px;
+}
+
+/* JUNE 9 POP — SIDE */
+.chapter-photo.june{
+  width:420px;
+  right:4%;
+  top:20%;
+  transform:scale(1.08);
+  z-index:3;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  .chapter-photo{
+    position:relative;
+    right:auto;
+    top:auto;
+    width:90%;
+    margin-top:25px;
+  }
+  .chapter-photo.june{
+    width:95%;
+    transform:none;
+  }
+  .chapter-title{font-size:2.2rem;}
+}
+
+/* BUTTON */
+button{
+  padding:14px 36px;
+  border:none;
+  border-radius:40px;
+  background:#ff4b7d;
+  color:white;
+  font-size:17px;
+  cursor:pointer;
+}
+
+/* FLOATING HEARTS */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:18px;
+  opacity:0.6;
+  animation:floatHeart 8s linear forwards;
+  pointer-events:none;
+  z-index:2;
+}
+@keyframes floatHeart{
+  to{transform:translateY(-110vh);opacity:0;}
+}
+
+/* CELEBRATION */
+#celebration{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.45);
+  backdrop-filter:blur(6px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:9000;
+}
+#secretMessage{
+  font-family:'Playfair Display',serif;
+  font-size:1.9rem;
+  line-height:2;
+  max-width:700px;
+  text-align:center;
+}
+
+/* EFFECTS */
+.firework,.confetti,.skyshot,.rocket{
+  position:fixed;
+  pointer-events:none;
+  z-index:9500;
+}
+.firework{font-size:26px;animation:explode 2s ease-out forwards;}
+@keyframes explode{
+  from{transform:scale(0);opacity:1;}
+  to{transform:scale(4);opacity:0;}
+}
+.confetti{
+  top:-10px;
+  font-size:22px;
+  animation:fall 5s linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(120vh) rotate(1080deg);}
+}
+.skyshot{bottom:0;font-size:22px;animation:shoot 1.5s ease-out forwards;}
+@keyframes shoot{
+  to{transform:translateY(-95vh);opacity:0;}
+}
+.rocket{bottom:0;font-size:26px;animation:rocket 1.8s ease-out forwards;}
+@keyframes rocket{
+  to{transform:translateY(-110vh) scale(1.5);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+<button class="music-btn" onclick="toggleMusic()">🎵</button>
+
+<!-- INTRO -->
+<section class="video-section">
+  <video class="video-bg" autoplay muted loop playsinline>
+    <source src="bg-video.mp4" type="video/mp4">
+  </video>
+  <div class="video-overlay"></div>
+  <div>
+    <h1>Saksham ❤️ Shrishti</h1>
+    <p>A love story that slowly found its way</p>
+  </div>
+</section>
+
+<!-- STORY -->
+<section>
+  <div class="story-box">
+    <div class="chapter-title" id="chapterTitle"></div>
+    <div id="story-text"></div>
+  </div>
+  <div class="chapter-photo" id="photoBox">
+    <img id="photoImg">
+  </div>
+</section>
+
+<!-- VALENTINE -->
+<section class="video-section">
+  <video class="video-bg" autoplay muted loop playsinline>
+    <source src="bg-video.mp4" type="video/mp4">
+  </video>
+  <div class="video-overlay"></div>
+  <div>
+    <h1>Shrishti ❤️</h1>
+    <h2>Will you be my Valentine?</h2>
+    <button onclick="celebrate()">Yes, Always 💘</button>
+  </div>
+</section>
+
+<div id="celebration">
+  <div id="secretMessage"></div>
+</div>
+
+<script>
+function toggleMusic(){
+  const m=document.getElementById('bgMusic');
+  if(m.paused){
+    m.currentTime=128;
+    m.volume=0.4;
+    m.play();
+  } else m.pause();
+}
+
+/* STORY DATA */
+const chapters=[
+{title:"Chapter 1: Almost, But Not Yet",body:`December 2023.
+A mutual friend. A short conversation.
+Nothing dramatic—just enough to feel something and not understand it.
+They vibed a little.
+Then life happened.
+And they stopped talking.
+Some people don’t leave.
+They just step out of frame.
+“Some connections don’t fade—they pause.”`},
+{title:"Chapter 2: One Minute Was Enough",body:`February 2025.
+They met again—same friend, same universe, different energy.
+Only one minute.
+He was rushing, already halfway gone.
+But the next day came a sentence that changed the mood of the story:
+“He’s become very good looking.”
+Funny how attraction sometimes arrives after you leave.
+“Timing doesn’t need hours. Sometimes it needs seconds.”`},
+{title:"Chapter 3: Holi Things",body:`March. Holi.
+Colors everywhere. Laughter. Chaos.
+They put colors on each other—
+standing a little closer than friends usually do.
+Then he left.
+And something stayed.
+Some festivals end.
+Some memories don’t.
+“Some colors don’t wash off. They settle.”`},
+{title:"Chapter 4: That Night Everyone Noticed",body:`April 26th.
+Music loud. Club lights flashing. Friends everywhere.
+But somehow, they found each other.
+The vibe was obvious. The spark undeniable.
+Even people around them could feel it.
+Plans were made. Plans were cancelled.
+He was annoyed. She felt bad.
+The next day, she said sorry.
+And that apology opened a door.
+“Chemistry doesn’t ask for attention—it steals it.”`},
+{title:"Chapter 5: Smash Karts & Soft Realizations",body:`A game turned into a routine.
+A routine turned into comfort.
+They waited all day just to play together.
+Talk became easy. Nights became familiar.
+She dropped hints like they were casual comments—
+“You’re exactly my type.”
+He didn’t catch them.
+But his heart did.
+“Love often starts as something you do every day.”`},
+{title:"Chapter 6: Walks That Said Everything",body:`Walks got longer.
+Conversations got quieter and deeper.
+Somewhere between jokes and silence,
+they realized they were already choosing each other.
+May 9th.
+They finally said it out loud.
+They liked each other.
+And suddenly, everything made sense.
+“Confession isn’t the start of love—it’s the moment love stops hiding.”`},
+{title:"Chapter 7: Us, Officially",body:`June 9th.
+They weren’t guessing anymore.
+Festivals together.
+Birthdays together.
+Concerts, late nights, shared chaos.
+They didn’t just fall in love.
+They built a life inside small moments.
+“Love feels different when it feels like home.”`,june:true},
+{title:"Chapter 8: Fighting, Fixing, Choosing",body:`They fought.
+They argued.
+They hurt each other sometimes.
+But they never walked away.
+Because what they had was bigger than pride,
+stronger than misunderstandings.
+Every fight ended the same way—
+with choosing each other again.
+“Real love isn’t quiet. It survives noise.”`},
+{title:"Final Scene: Still Here",body:`This isn’t a perfect love story.
+It’s better.
+It’s real.
+It’s patient.
+It’s two people who kept finding each other until they stopped letting go.
+And they’re still choosing each other.
+Every single day.
+“Some love stories don’t rush. They arrive.”`}
+];
+
+const photos=["photo1.jpg","photo2.jpg","photo3.jpg","photo4.jpg"];
+let chapterIndex=0, photoIndex=0;
+let photoRotationPaused=false;
+
+const titleEl=document.getElementById("chapterTitle");
+const textEl=document.getElementById("story-text");
+const photoImg=document.getElementById("photoImg");
+const photoBox=document.getElementById("photoBox");
+
+/* PHOTO ROTATION */
+setInterval(()=>{
+  if(photoRotationPaused) return;
+  photoImg.src=photos[photoIndex++%photos.length];
+  photoBox.className="chapter-photo";
+},3000);
+
+/* FLOATING HEARTS (ALWAYS) */
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.textContent="💖";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),8000);
+},60000/72);
+
+/* CHAPTER FLOW */
+function showChapter(){
+  if(chapterIndex>=chapters.length) return;
+  const c=chapters[chapterIndex];
+  titleEl.textContent=c.title;
+  textEl.textContent=c.body;
+
+  if(c.june){
+    photoRotationPaused=true;
+    photoImg.src="june9.jpg";
+    photoBox.className="chapter-photo june";
+  } else {
+    photoRotationPaused=false;
+  }
+
+  chapterIndex++;
+  setTimeout(showChapter,15000);
+}
+showChapter();
+
+/* CELEBRATION */
+function celebrate(){
+  document.getElementById("celebration").style.display="flex";
+  const msg=document.getElementById("secretMessage");
+  msg.innerHTML="";
+
+  const lines=[
+    "It was never about timing.",
+    "It was about us becoming ready.",
+    "You are my calm,",
+    "my chaos,",
+    "and my choice.",
+    "Always You, Shrishti, Always You",
+    "Infinity ♾️ till the end."
+  ];
+
+  let i=0;
+  function typeLine(){
+    if(i>=lines.length) return;
+    msg.innerHTML+=lines[i]+"<br>";
+    i++;
+    setTimeout(typeLine,900);
+  }
+  setTimeout(typeLine,1500);
+}
+</script>
+
+</body>
+</html>
